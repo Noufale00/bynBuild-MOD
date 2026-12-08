@@ -22,6 +22,9 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # Avoid the obsolete 'tools' package; current command-line tools no longer publish it.
+          packages: 'platform-tools'
 
       - name: Install Android SDK and NDK
         run: |
